@@ -1,0 +1,119 @@
+@use './variables';
+@use './fonts';
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--color-bg); }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+    min-width: 320px;
+    background: var(--color-bg);
+    color: var(--color-brown);
+    font: 400 var(--text)/1.25 var(--font-inter);
+}
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+main > * { animation: fade .3s ease-out; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button, select, input { color: inherit; font: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid #977039; outline-offset: 4px; }
+.container, .wrap { width: var(--wrap); margin-inline: auto; }
+.wide { width: var(--wide); margin-inline: auto; }
+.page { padding-block: clamp(24px, 3vw, 58px); color: var(--ink); }
+.breadcrumbs {
+    display: flex;
+    gap: .3em;
+    align-items: center;
+    font-size: clamp(14px, 1.25vw, 24px);
+    font-weight: 500;
+    a:hover { text-decoration: underline; }
+}
+.page-title {
+    font-size: var(--display);
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    margin-top: clamp(20px, 1.55vw, 30px);
+}
+.page-lead {
+    font: 400 clamp(29px, 2.5vw, 48px)/1.1 var(--font-great-vibes);
+    margin-top: .25em;
+}
+.page-line {
+    width: clamp(110px, 10.6vw, 204px);
+    height: 2px;
+    background: #9c7951;
+    margin-block: clamp(24px, 2.4vw, 46px) var(--section-gap);
+}
+.block-title {
+    color: var(--color-brown);
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 1.75vw, 34px);
+    font: 700 var(--heading)/1.16 var(--font-inter);
+    &::after { content: ''; width: clamp(32px, 3.9vw, 75px); height: 2px; background: currentColor; }
+}
+.panel {
+    background: var(--panel);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--panel-shadow);
+}
+.btn {
+    min-height: clamp(46px, 3.34vw, 64px);
+    padding: .5em clamp(18px, 2.1vw, 40px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.25vw, 24px);
+    border-radius: var(--radius-small);
+    font: 500 var(--text)/1.18 var(--font-inter);
+    img { width: clamp(18px, 1.2vw, 24px); object-fit: contain; }
+    &--primary {
+        background: var(--color-gradient-green);
+        border: 2px solid var(--color-white-subtext);
+        color: var(--color-white-subtext);
+    }
+    &--secondary { background: var(--color-gradient-gold); color: var(--color-brown-subtext); }
+    &--sand {
+        color: var(--ink);
+        background: var(--sand);
+        border: 1px solid #a68d71;
+        padding-inline: clamp(16px, 1.12vw, 22px);
+        gap: clamp(12px, .95vw, 18px);
+        img { width: clamp(25px, 2vw, 39px); }
+    }
+    &--small { min-height: 42px; padding: 0 16px; background: var(--color-btn-light); color: var(--ink); font-size: 14px; }
+}
+.btn, .booking-link, .gallery-link, .pet-banner button, .house-card__link {
+    transition: filter var(--speed), transform var(--speed), box-shadow var(--speed);
+    &:active { transform: scale(.98); }
+}
+@media (hover: hover) {
+    .btn:hover, .booking-link:hover, .gallery-link:hover, .pet-banner button:hover, .house-card__link:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+        box-shadow: 0 6px 16px rgb(52 43 26 / 14%);
+    }
+    .house-card__image, .service-card__image, .catalog-photo img, .activity img:first-child {
+        transition: transform .48s ease;
+    }
+    .house-card:hover .house-card__image, .service-card:hover .service-card__image,
+    .catalog-photo:hover img, .activity:hover .activity-photo img { transform: scale(1.04); }
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px) scale(.99); }
+    to { opacity: 1; transform: none; }
+}
+@media (max-width: 790px) {
+    :root { --wide: var(--wrap); }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, *::backdrop {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
